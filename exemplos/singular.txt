@@ -1,0 +1,7 @@
+# Matriz singular (linha 3 = linha 1 + linha 2): Cramer nao se aplica
+3
+1
+1 2 3
+4 5 6
+5 7 9
+1 2 3

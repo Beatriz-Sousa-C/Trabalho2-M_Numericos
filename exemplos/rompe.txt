@@ -1,0 +1,6 @@
+# Exemplo em que a amplitude passa de 3 cm (a = 2, d1 = 2 => amplitude 4 cm)
+2
+2
+1 0
+0 1
+2 1

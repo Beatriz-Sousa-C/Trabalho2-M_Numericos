@@ -1,0 +1,6 @@
+# Arquivo com erro de proposito: falta um numero em C
+2
+1
+1 2
+3
+5 6

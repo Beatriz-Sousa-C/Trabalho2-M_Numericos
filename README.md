@@ -1,1 +1,57 @@
-# Trabalho2-M_Numericos
+# Tema 3 - Amplitudes de pêndulos (Regra de Cramer)
+
+Programa em C++17 que resolve `C d = v` pela regra de Cramer, calculando os determinantes
+por **Gauss** (pivoteamento parcial) e por **Gauss-Jordan**, e verifica se alguma amplitude
+`a*d_i` passa de 3 cm (o pêndulo poderia romper).
+
+## Compilar e executar (Linux)
+
+```
+make                              # gera ./pendulos (executável estático)
+./pendulos                        # menu interativo
+./pendulos exemplos/padrao.txt    # lê arquivo e resolve com os dois métodos
+make zip                          # gera trabalho2_tema3.zip para entrega
+```
+
+## Formato do arquivo de entrada
+
+```
+# comentários começam com '#'
+n
+a
+C   (n*n números, linha a linha)
+v   (n números)
+```
+
+Vírgula decimal (`2,5`) também é aceita.
+
+## Arquitetura
+
+```
+main.cpp                    ponto de entrada (menu ou modo arquivo)
+Models/
+  constantes.h              LIMITE_AMPLITUDE (3 cm) e N_MAX                 (P1)
+  Estruturas.h              Matriz, Vetor, Sistema, Resultado               (P1)
+  InterfaceMetodo.h         contrato: reúne os headers dos métodos          (P1)
+  Gauss.h / Gauss.cpp                 detGauss                              (P2)
+  GaussJordan.h / .cpp                detGaussJordan                        (P3)
+  Cramer.h / Cramer.cpp               resolverCramer                        (P4)
+  teste.cpp                 casos de teste e resultados.csv                 (P5)
+  _Placeholders.cpp         versões provisórias - APAGAR quando P2/P3/P4 publicarem
+Views/
+  Interface.h/.cpp          leitura, validação, impressão e menu            (P1)
+  Quadros.h/.cpp            quadros-resposta a partir de resultados.csv     (P6)
+  Graficos.h/.cpp           gráficos a partir de resultados.csv             (P6)
+exemplos/                   entradas de teste (padrão, rompe, singular, inválido)
+Makefile                    build estático
+```
+
+## Contrato entre os papéis
+
+- `detGauss` e `detGaussJordan` têm a **mesma assinatura** (`FuncaoDet`, em `Cramer.h`):
+  recebem a matriz (sem alterá-la), **somam** ao contador `operacoes` e sinalizam `singular`.
+- `resolverCramer(s, det, nome)` recebe a função de determinante e devolve um `Resultado`
+  completo (`d`, `amplitude`, `maxAmplitude`, `rompe`, `residuo`, `operacoes`, `detC`).
+- Cada pessoa troca só a sua função: ao terminar, apaga a versão provisória correspondente
+  de `Models/_Placeholders.cpp` (senão há erro de "multiple definition").
+- P5 e P6 só precisam de `Estruturas.h` e `InterfaceMetodo.h`.

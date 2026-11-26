@@ -31,9 +31,7 @@ static double detEliminacao(const Matriz& A, long long& ops, bool& singular) {
     return det;
 }
 
-double detGauss(const Matriz& A, long long& operacoes, bool& singular) {
-    return detEliminacao(A, operacoes, singular);
-}
+
 
 double detGaussJordan(const Matriz& A, long long& operacoes, bool& singular) {
     return detEliminacao(A, operacoes, singular);

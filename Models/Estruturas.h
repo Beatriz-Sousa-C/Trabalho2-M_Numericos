@@ -47,6 +47,7 @@ struct Resultado {
     Vetor d;                     // deslocamentos d_i = det(C_i)/det(C)
     Vetor amplitude;             // a * d_i
     double maxAmplitude = 0.0;   // max |a*d_i|
+    double aCritico = 0.0;       // 3 / max|d_i|; infinito se todos os d_i forem 0
     bool rompe = false;          // true se alguma |a*d_i| > LIMITE_AMPLITUDE
     double residuo = 0.0;        // norma infinito de (C d - v)
     long long operacoes = 0;     // contador de operacoes aritmeticas

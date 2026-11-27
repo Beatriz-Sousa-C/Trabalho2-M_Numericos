@@ -223,6 +223,10 @@ void imprimirResultado(const Resultado& r, const Sistema& s) {
              << std::setw(12) << (std::fabs(amp) > LIMITE_AMPLITUDE ? "ROMPE" : "ok") << "\n";
     }
     cout << "\nMaior amplitude |a*d_i| = " << r.maxAmplitude << " cm (limite " << LIMITE_AMPLITUDE << " cm)\n";
+    if (std::isinf(r.aCritico))
+        cout << "Valor critico a_crit = infinito (nenhum pendulo rompe, qualquer que seja a)\n";
+    else
+        cout << "Valor critico a_crit = " << r.aCritico << "\n";
     cout << "Residuo ||C d - v|| = " << std::scientific << r.residuo << std::defaultfloat << "\n";
     cout << "Operacoes aritmeticas: " << r.operacoes << "\n";
     if (r.rompe)

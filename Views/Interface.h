@@ -5,7 +5,7 @@
 #include <string>
 #include "Estruturas.h"
 
-// Sistema padrao de calibracao do enunciado: a = 1, C = [1 1 10; 1 10 1; 10 1 1], v = {12,12,12}.
+// Sistema padrao de calibracao do enunciado: a = 1, C = [10 1 1; 1 10 1; 1 1 10], v = {12,12,12}.
 Sistema sistemaPadrao();
 
 // Leitura. Retornam false e preenchem 'erro' quando algo estiver errado.

@@ -2,7 +2,7 @@
 # Formato: n, a, matriz C (n x n, linha a linha), vetor v (n termos)
 3
 1
-1  1  10
-1  10 1
 10 1  1
+1  10 1
+1  1  10
 12 12 12

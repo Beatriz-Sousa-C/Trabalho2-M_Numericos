@@ -1,7 +1,7 @@
-// test_gauss.cpp - P2: testes unitarios de detGauss.
+// tests_gauss.cpp - P2: testes unitarios de detGauss.
 // Programa SEPARADO (tem seu proprio main): NAO inclua no Makefile do programa principal.
-// Compilar e rodar:
-//   g++ -std=c++11 -Wall -Wextra -o test_gauss test_gauss.cpp Gauss.cpp && ./test_gauss
+// Compilar e rodar (a partir da raiz do projeto):
+//   g++ -std=c++17 -Wall -Wextra -IModels -o test_gauss tests/tests_gauss.cpp Models/Gauss.cpp && ./test_gauss
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -54,8 +54,13 @@ int main() {
     std::printf("[1] Valores conhecidos\n");
     {
         ops = 0;
+        double d = detGauss(fazer(3, {10, 1, 1, 1, 10, 1, 1, 1, 10}), ops, sing);
+        verifica(!sing && perto(d, 972.0), "matriz padrao do enunciado [10 1 1; 1 10 1; 1 1 10]: det = 972");
+    }
+    {
+        ops = 0;
         double d = detGauss(fazer(3, {1, 1, 10, 1, 10, 1, 10, 1, 1}), ops, sing);
-        verifica(!sing && perto(d, -972.0), "matriz padrao do enunciado: det = -972");
+        verifica(!sing && perto(d, -972.0), "mesma matriz com linhas invertidas: det = -972");
     }
     {
         ops = 0;

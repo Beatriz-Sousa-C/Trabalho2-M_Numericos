@@ -1,41 +1,10 @@
 // _Placeholders.cpp - IMPLEMENTACOES PROVISORIAS para o programa compilar no dia 1.
 // >>> APAGUE este arquivo quando P2 (detGauss), P3 (detGaussJordan) e P4 (resolverCramer)
 // >>> publicarem as versoes reais. Se mantiver os dois, havera erro de "multiple definition".
+// detGauss (P2) e detGaussJordan (P3) ja foram publicados; resta so resolverCramer (P4).
 #include <cmath>
-#include <utility>
 
 #include "InterfaceMetodo.h"
-
-static double detEliminacao(const Matriz& A, long long& ops, bool& singular) {
-    Matriz M = A;
-    int n = M.n;
-    double det = 1.0;
-    singular = false;
-    for (int k = 0; k < n; ++k) {
-        int p = k;
-        for (int i = k + 1; i < n; ++i)
-            if (std::fabs(M(i, k)) > std::fabs(M(p, k))) p = i;
-        if (std::fabs(M(p, k)) < 1e-12) { singular = true; return 0.0; }
-        if (p != k) {
-            for (int j = 0; j < n; ++j) std::swap(M(p, j), M(k, j));
-            det = -det;
-        }
-        det *= M(k, k);
-        ++ops;
-        for (int i = k + 1; i < n; ++i) {
-            double m = M(i, k) / M(k, k);
-            ++ops;
-            for (int j = k; j < n; ++j) { M(i, j) -= m * M(k, j); ops += 2; }
-        }
-    }
-    return det;
-}
-
-
-
-double detGaussJordan(const Matriz& A, long long& operacoes, bool& singular) {
-    return detEliminacao(A, operacoes, singular);
-}
 
 Resultado resolverCramer(const Sistema& s, FuncaoDet det, const std::string& nomeMetodo) {
     Resultado r;

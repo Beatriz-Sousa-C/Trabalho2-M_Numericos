@@ -251,12 +251,53 @@ void imprimirComparacao(const Resultado& g, const Resultado& j) {
 
 // menu
 
+static void imprimirQuadroResposta(const Resultado& g, const Resultado& j, const Sistema& s) {
+    auto formatarValor = [](bool valido, double valor) {
+        if (!valido) return string("--");
+        std::ostringstream texto;
+        texto << std::fixed << std::setprecision(6) << valor;
+        return texto.str();
+    };
+
+    cout << "\n=== Quadro-resposta ===\n";
+    cout << "n = " << s.n << "   a = " << s.a
+         << "   (limite de amplitude: " << LIMITE_AMPLITUDE << " cm)\n";
+    if (!g.sucesso) cout << "Cramer + Gauss falhou: " << g.mensagem << "\n";
+    if (!j.sucesso) cout << "Cramer + Gauss-Jordan falhou: " << j.mensagem << "\n";
+
+    cout << std::left
+         << std::setw(4) << "i" << " | "
+         << std::setw(13) << "d Gauss" << " | "
+         << std::setw(15) << "ampl. Gauss cm" << " | "
+         << std::setw(10) << "situacao" << " | "
+         << std::setw(15) << "d Gauss-Jordan" << " | "
+         << std::setw(15) << "ampl. G-J cm" << " | "
+         << "situacao\n";
+
+    for (int i = 0; i < s.n; ++i) {
+        const bool gValido = g.sucesso && i < g.d.tamanho() && i < g.amplitude.tamanho();
+        const bool jValido = j.sucesso && i < j.d.tamanho() && i < j.amplitude.tamanho();
+        const string situacaoG = !gValido ? "ERRO"
+            : (std::fabs(g.amplitude[i]) > LIMITE_AMPLITUDE ? "ROMPE" : "Seguro");
+        const string situacaoJ = !jValido ? "ERRO"
+            : (std::fabs(j.amplitude[i]) > LIMITE_AMPLITUDE ? "ROMPE" : "Seguro");
+
+        cout << std::right
+             << std::setw(4) << (i + 1) << " | "
+             << std::setw(13) << formatarValor(gValido, gValido ? g.d[i] : 0.0) << " | "
+             << std::setw(15) << formatarValor(gValido, gValido ? g.amplitude[i] : 0.0) << " | "
+             << std::left << std::setw(10) << situacaoG << " | "
+             << std::right << std::setw(15) << formatarValor(jValido, jValido ? j.d[i] : 0.0) << " | "
+             << std::setw(15) << formatarValor(jValido, jValido ? j.amplitude[i] : 0.0) << " | "
+             << situacaoJ << "\n";
+    }
+    cout << std::right;
+}
+
 void executarAmbos(const Sistema& s) {
     Resultado rg = resolverCramer(s, detGauss, "Cramer + Gauss");
     Resultado rj = resolverCramer(s, detGaussJordan, "Cramer + Gauss-Jordan");
-    imprimirResultado(rg, s);
-    imprimirResultado(rj, s);
-    imprimirComparacao(rg, rj);
+    imprimirQuadroResposta(rg, rj, s);
 }
 
 static void mostrarMenu(bool temSistema) {

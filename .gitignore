@@ -70,3 +70,4 @@ Testing/
 pendulos
 *.zip
 resultados.csv
+database/*.db

@@ -7,8 +7,21 @@
 
 #include "Interface.h"
 #include "InterfaceMetodo.h"
+#include "repositories/Database.h"
 
 int main(int argc, char* argv[]) {
+    if (argc == 2 && std::string(argv[1]) == "--init-db") {
+        Database database;
+        std::string erro;
+        if (!database.conectar("database/trabalho.db", "database/init.sql", erro)) {
+            std::cerr << "Erro ao inicializar o banco: " << erro << "\n";
+            return 1;
+        }
+
+        std::cout << "Banco e tabelas inicializados em database/trabalho.db.\n";
+        return 0;
+    }
+
     if (argc > 1) {
         Sistema s;
         std::string erro;

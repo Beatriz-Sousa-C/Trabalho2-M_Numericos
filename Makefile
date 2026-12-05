@@ -7,7 +7,7 @@
 CXX      := g++
 CXXFLAGS := -std=c++17 -O2 -Wall -Wextra -IModels -IViews
 LDFLAGS  := -static
-TARGET   := pendulos
+TARGET   := pendulos.exe
 
 SRCS := main.cpp $(wildcard Models/*.cpp) $(wildcard Views/*.cpp)
 OBJS := $(SRCS:.cpp=.o)

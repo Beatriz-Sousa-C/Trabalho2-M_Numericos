@@ -1,9 +1,20 @@
--- Exemplos para exercitar os metodos diretos atuais (Cramer com eliminacao)
--- e, futuramente, comparar com metodos iterativos.
+-- Sistemas de exemplo nao singulares, adequados para resolver e comparar
+-- o desempenho dos metodos atuais.
 -- matrizes e vetores sao armazenados como JSON em texto.
 -- IDs fixos e UPSERT tornam este script seguro para executar mais de uma vez.
 
 BEGIN;
+
+-- Migra o antigo exemplo singular (id 1006): remove seu historico apenas se
+-- a matriz ainda for exatamente a do exemplo singular que este projeto inseria.
+DELETE FROM execucoes
+WHERE sistema_id = 1006
+  AND EXISTS (
+      SELECT 1
+      FROM sistemas
+      WHERE id = 1006
+        AND matriz_c = '[[1,2,3],[2,4,6],[1,1,1]]'
+  );
 
 -- 1001: pequeno, denso e bem condicionado; solucao conhecida: [1, 1, 1].
 INSERT INTO sistemas (id, n, a, matriz_c, vetor_v)
@@ -51,14 +62,13 @@ VALUES (1005, 10, 1.0,
         '[1.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,0.1,1.1]')
 ON CONFLICT(id) DO UPDATE SET
     n = excluded.n, a = excluded.a,
-    matriz_c = excluded.matriz_c, vetor_v = excluded.vetor_v;
+        matriz_c = excluded.matriz_c, vetor_v = excluded.vetor_v;
 
--- 1006: singular (linha 2 = 2 * linha 1); Cramer deve detectar ausencia
--- de solucao unica e a execucao nao deve ser registrada como sucesso.
+-- 1006: sistema denso 8x8, bem condicionado; solucao conhecida [1,2,3,4,5,6,7,8].
 INSERT INTO sistemas (id, n, a, matriz_c, vetor_v)
-VALUES (1006, 3, 1.0,
-        '[[1,2,3],[2,4,6],[1,1,1]]',
-        '[1,2,1]')
+VALUES (1006, 8, 1.0,
+        '[[12,1,1,1,1,1,1,1],[1,12,1,1,1,1,1,1],[1,1,12,1,1,1,1,1],[1,1,1,12,1,1,1,1],[1,1,1,1,12,1,1,1],[1,1,1,1,1,12,1,1],[1,1,1,1,1,1,12,1],[1,1,1,1,1,1,1,12]]',
+        '[47,58,69,80,91,102,113,124]')
 ON CONFLICT(id) DO UPDATE SET
     n = excluded.n, a = excluded.a,
     matriz_c = excluded.matriz_c, vetor_v = excluded.vetor_v;

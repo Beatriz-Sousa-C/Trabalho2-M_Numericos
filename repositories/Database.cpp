@@ -12,6 +12,8 @@ Database::~Database() {
 
 bool Database::conectar(const std::string& caminhoBanco,
                         const std::string& caminhoSchema,
+                        const std::string& caminhoMetodos,
+                        const std::string& caminhoExemplos,
                         std::string& erro) {
     if (db_ != nullptr) {
         erro = "A conexao com o banco ja foi aberta.";
@@ -43,24 +45,37 @@ bool Database::conectar(const std::string& caminhoBanco,
         return false;
     }
 
-    std::ifstream arquivoSchema(caminhoSchema);
-    if (!arquivoSchema) {
-        erro = "Nao foi possivel abrir o arquivo SQL: " + caminhoSchema;
+    if (!executarArquivoSQL(caminhoSchema, erro)) {
         return false;
     }
 
-    std::ostringstream conteudoSchema;
-    conteudoSchema << arquivoSchema.rdbuf();
-    if (arquivoSchema.bad()) {
-        erro = "Falha ao ler o arquivo SQL: " + caminhoSchema;
+    // Os metodos dependem da tabela criada pelo schema, e os exemplos referenciam esses metodos.
+    if (!executarArquivoSQL(caminhoMetodos, erro)) {
         return false;
     }
 
-    return executarSQL(conteudoSchema.str(), erro);
+    return executarArquivoSQL(caminhoExemplos, erro);
 }
 
 sqlite3* Database::conexao() const {
     return db_;
+}
+
+bool Database::executarArquivoSQL(const std::string& caminho, std::string& erro) const {
+    std::ifstream arquivo(caminho);
+    if (!arquivo) {
+        erro = "Nao foi possivel abrir o arquivo SQL: " + caminho;
+        return false;
+    }
+
+    std::ostringstream conteudo;
+    conteudo << arquivo.rdbuf();
+    if (arquivo.bad()) {
+        erro = "Falha ao ler o arquivo SQL: " + caminho;
+        return false;
+    }
+
+    return executarSQL(conteudo.str(), erro);
 }
 
 bool Database::executarSQL(const std::string& sql, std::string& erro) const {

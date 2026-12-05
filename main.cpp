@@ -13,12 +13,16 @@ int main(int argc, char* argv[]) {
     if (argc == 2 && std::string(argv[1]) == "--init-db") {
         Database database;
         std::string erro;
-        if (!database.conectar("database/trabalho.db", "database/init.sql", erro)) {
+        if (!database.conectar("database/trabalho.db",
+                               "database/init.sql",
+                               "database/metodos.sql",
+                               "database/exemplos_sistemas.sql",
+                               erro)) {
             std::cerr << "Erro ao inicializar o banco: " << erro << "\n";
             return 1;
         }
 
-        std::cout << "Banco e tabelas inicializados em database/trabalho.db.\n";
+        std::cout << "Banco, tabelas e sistemas de exemplo inicializados em database/trabalho.db.\n";
         return 0;
     }
 

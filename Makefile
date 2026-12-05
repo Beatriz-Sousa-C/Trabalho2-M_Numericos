@@ -1,5 +1,6 @@
 # Makefile - Tema 3 (Pendulos). Gera um executavel ESTATICO (sem DLLs/libs dinamicas).
 #   make        -> compila ./pendulos
+#   make db     -> cria o banco e inicializa tabelas, metodos e sistemas de exemplo
 #   make run    -> compila e executa
 #   make zip    -> gera trabalho2_tema3.zip (fontes + executavel + exemplos)
 #   make clean  -> remove objetos e executavel
@@ -28,7 +29,7 @@ run: $(TARGET)
 	./$(TARGET)
 
 zip: $(TARGET)
-	zip -r trabalho2_tema3.zip main.cpp Models Views repositories database/init.sql exemplos Makefile README.md $(TARGET) \
+	zip -r trabalho2_tema3.zip main.cpp Models Views repositories database/init.sql database/metodos.sql database/exemplos_sistemas.sql exemplos Makefile README.md $(TARGET) \
 	    -x "*.o"
 
 clean:

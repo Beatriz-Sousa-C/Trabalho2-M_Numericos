@@ -10,8 +10,15 @@ por **Gauss** (pivoteamento parcial) e por **Gauss-Jordan**, e verifica se algum
 make                              # gera ./pendulos (executável estático)
 ./pendulos                        # menu interativo
 ./pendulos exemplos/padrao.txt    # lê arquivo e resolve com os dois métodos
+make test_exemplos                # executa 30 repetições e grava no SQLite
+make test_exemplos REPETICOES=100 # escolhe a quantidade de repetições
 make zip                          # gera trabalho2_tema3.zip para entrega
 ```
+
+O comando `make test_exemplos` inicializa o banco e os exemplos se necessário, executa cada sistema
+cadastrado pelos dois métodos e acrescenta os tempos à tabela `execucoes`. Cada chamada adiciona
+novas observações. Para consultar as medianas por sistema, método e status, execute
+`database/mediana_execucoes.sql` no banco `database/trabalho.db`.
 
 ## Formato do arquivo de entrada
 

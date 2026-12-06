@@ -1,6 +1,7 @@
 // Interface.cpp - Leitura, validacao, impressao e menu. (P1)
 #include "Interface.h"
 #include "InterfaceMetodo.h"
+#include "teste.h"
 
 #include <cmath>
 #include <cstdlib>
@@ -309,6 +310,7 @@ static void mostrarMenu(bool temSistema) {
     cout << " 5) Resolver com Cramer + Gauss\n";
     cout << " 6) Resolver com Cramer + Gauss-Jordan\n";
     cout << " 7) Resolver com os dois metodos e comparar\n";
+    cout << " 8) Rodar todos os casos de teste e gravar resultados.csv\n";
     cout << " 0) Sair\n";
 }
 
@@ -334,6 +336,8 @@ void executarMenu() {
             if (!lerLinha("Caminho do arquivo: ", caminho)) return;
             if (lerArquivo(caminho, s, erro)) { tem = true; imprimirSistema(s); }
             else cout << "Erro: " << erro << "\n";
+        } else if (op == 8) {
+            executarLote("resultados.csv");
         } else if (op >= 4 && op <= 7) {
             if (!tem) { cout << "Carregue um sistema primeiro (opcoes 1, 2 ou 3).\n"; continue; }
             if (op == 4) imprimirSistema(s);

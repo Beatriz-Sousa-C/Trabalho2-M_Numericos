@@ -1,8 +1,8 @@
 # Tema 3 - Amplitudes de pêndulos (Regra de Cramer)
 
-Programa em C++17 que resolve `C d = v` pela regra de Cramer, calculando os determinantes
-por **Gauss** (pivoteamento parcial) e por **Gauss-Jordan**, e verifica se alguma amplitude
-`a*d_i` passa de 3 cm (o pêndulo poderia romper).
+Programa em C++17 que resolve `C d = v` pela regra de Cramer (determinantes por **Gauss** e
+**Gauss-Jordan**) e também pelos métodos diretos de Gauss e Gauss-Jordan, sem Cramer. Verifica
+se alguma amplitude `a*d_i` passa de 3 cm (o pêndulo poderia romper).
 
 ## Compilar e executar (Linux)
 
@@ -16,7 +16,7 @@ make zip                          # gera trabalho2_tema3.zip para entrega
 ```
 
 O comando `make test_exemplos` inicializa o banco e os exemplos se necessário, executa cada sistema
-cadastrado pelos dois métodos e acrescenta os tempos à tabela `execucoes`. Cada chamada adiciona
+cadastrado pelos quatro métodos e acrescenta os tempos à tabela `execucoes`. Cada chamada adiciona
 novas observações. Para consultar as medianas por sistema, método e status, execute
 `database/mediana_execucoes.sql` no banco `database/trabalho.db`.
 
@@ -43,6 +43,7 @@ Models/
   Gauss.h / Gauss.cpp                 detGauss                              (P2)
   GaussJordan.h / .cpp                detGaussJordan                        (P3)
   Cramer.h / Cramer.cpp               resolverCramer                        (P4)
+  SolucaoDireta.h / .cpp              Gauss e Gauss-Jordan sem Cramer
   teste.cpp                 casos de teste e resultados.csv                 (P5)
   _Placeholders.cpp         versões provisórias - APAGAR quando P2/P3/P4 publicarem
 Views/

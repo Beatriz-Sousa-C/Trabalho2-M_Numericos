@@ -16,7 +16,8 @@ WHERE sistema_id = 1006
         AND matriz_c = '[[1,2,3],[2,4,6],[1,1,1]]'
   );
 
--- 1001: pequeno, denso e bem condicionado; solucao conhecida: [1, 1, 1].
+-- 1001: sistema padrao original do enunciado (tambem usado no menu e em padrao.txt).
+-- n=3, a=1, diagonal 10, demais coeficientes 1, v=[12,12,12]; solucao [1,1,1].
 INSERT INTO sistemas (id, n, a, matriz_c, vetor_v)
 VALUES (1001, 3, 1.0,
         '[[10,1,1],[1,10,1],[1,1,10]]',

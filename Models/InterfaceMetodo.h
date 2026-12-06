@@ -3,6 +3,7 @@
 //   detGauss        -> Gauss.h / Gauss.cpp               (P2)
 //   detGaussJordan  -> GaussJordan.h / GaussJordan.cpp   (P3)
 //   resolverCramer  -> Cramer.h / Cramer.cpp             (P4)
+//   resolvers diretos -> SolucaoDireta.h / .cpp (sem regra de Cramer)
 // Regras comuns aos dois determinantes (tipo FuncaoDet, em Cramer.h):
 //   - recebem a matriz sem altera-la (trabalham em copia);
 //   - SOMAM ao contador 'operacoes' (nao o zeram);
@@ -14,5 +15,6 @@
 #include "Gauss.h"
 #include "GaussJordan.h"
 #include "Cramer.h"
+#include "SolucaoDireta.h"
 
 #endif

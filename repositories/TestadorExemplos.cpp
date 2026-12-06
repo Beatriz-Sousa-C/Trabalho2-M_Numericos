@@ -152,6 +152,27 @@ bool gravarResultado(sqlite3* db, sqlite3_stmt* insercao, int metodoId,
     return true;
 }
 
+Resultado resolverCramerGauss(const Sistema& sistema) {
+    return resolverCramer(sistema, detGauss, "Cramer + Gauss");
+}
+
+Resultado resolverCramerGaussJordan(const Sistema& sistema) {
+    return resolverCramer(sistema, detGaussJordan, "Cramer + Gauss-Jordan");
+}
+
+struct MetodoBenchmark {
+    int id;
+    const char* nome;
+    Resultado (*resolver)(const Sistema&);
+};
+
+const MetodoBenchmark METODOS_BENCHMARK[] = {
+    {1, "Cramer + Gauss", resolverCramerGauss},
+    {2, "Cramer + Gauss-Jordan", resolverCramerGaussJordan},
+    {3, "Gauss direto", resolverGaussDireto},
+    {4, "Gauss-Jordan direto", resolverGaussJordanDireto}
+};
+
 } // namespace
 
 bool executarTestesExemplos(sqlite3* db, int repeticoes, std::string& erro) {
@@ -221,18 +242,15 @@ bool executarTestesExemplos(sqlite3* db, int repeticoes, std::string& erro) {
             double normaV = 0.0;
             for (int i = 0; i < n; ++i) normaV = std::max(normaV, std::fabs(sistema.v[i]));
 
-            const FuncaoDet metodos[] = {detGauss, detGaussJordan};
-            const int idsMetodos[] = {1, 2};
-            const char* nomes[] = {"Cramer + Gauss", "Cramer + Gauss-Jordan"};
             ++sistemasNestaRepeticao;
 
-            for (int i = 0; i < 2; ++i) {
+            for (const MetodoBenchmark& metodo : METODOS_BENCHMARK) {
                 const auto inicio = std::chrono::steady_clock::now();
-                Resultado resultado = resolverCramer(sistema, metodos[i], nomes[i]);
+                Resultado resultado = metodo.resolver(sistema);
                 const auto fim = std::chrono::steady_clock::now();
                 const auto tempoNs = std::chrono::duration_cast<std::chrono::nanoseconds>(fim - inicio).count();
 
-                if (!gravarResultado(db, insercao, idsMetodos[i], sistemaId,
+                if (!gravarResultado(db, insercao, metodo.id, sistemaId,
                                      resultado, tempoNs, normaV, erro)) {
                     sucesso = false;
                     break;
@@ -264,7 +282,8 @@ bool executarTestesExemplos(sqlite3* db, int repeticoes, std::string& erro) {
         return false;
     }
 
-    std::cout << repeticoes << " repeticoes x " << totalSistemas << " sistemas x 2 metodos; "
+    std::cout << repeticoes << " repeticoes x " << totalSistemas << " sistemas x "
+              << (sizeof(METODOS_BENCHMARK) / sizeof(METODOS_BENCHMARK[0])) << " metodos; "
               << totalExecucoes << " execucoes gravadas em execucoes.\n";
     return true;
 }

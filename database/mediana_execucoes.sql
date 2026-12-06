@@ -33,7 +33,6 @@ medianas AS (
 )
 SELECT
     sistema_id,
-    metodo_id,
     metodo,
     CASE sucesso WHEN 1 THEN 'sucesso' ELSE 'falha' END AS status,
     mediana_ns

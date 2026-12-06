@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1050" height="685" viewBox="0 0 1050 685">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#263238}.grade{stroke:#dce3e8;stroke-width:1}.eixo{stroke:#52616b;stroke-width:1.5}.titulo{font-size:23px;font-weight:bold}.rotulo{font-size:14px}.nota{font-size:12px;fill:#59666d}</style>
+<text class="titulo" x="525" y="38" text-anchor="middle">Amplitude maxima por caso</text>
+<text class="rotulo" x="607.5" y="665" text-anchor="middle">Amplitude maxima |a*d_i| (cm)</text>
+<line class="grade" x1="220" y1="67" x2="220" y2="620"/><text class="rotulo" x="220" y="642" text-anchor="middle">0</text>
+<line class="grade" x1="375" y1="67" x2="375" y2="620"/><text class="rotulo" x="375" y="642" text-anchor="middle">1</text>
+<line class="grade" x1="530" y1="67" x2="530" y2="620"/><text class="rotulo" x="530" y="642" text-anchor="middle">2</text>
+<line class="grade" x1="685" y1="67" x2="685" y2="620"/><text class="rotulo" x="685" y="642" text-anchor="middle">3</text>
+<line class="grade" x1="840" y1="67" x2="840" y2="620"/><text class="rotulo" x="840" y="642" text-anchor="middle">4</text>
+<line class="grade" x1="995" y1="67" x2="995" y2="620"/><text class="rotulo" x="995" y="642" text-anchor="middle">5</text>
+<line x1="685" y1="65" x2="685" y2="620" stroke="#b3261e" stroke-width="2.5" stroke-dasharray="7 5"/><text x="693" y="61" font-size="13" fill="#b3261e">limite 3 cm</text>
+<text class="rotulo" x="208" y="92" text-anchor="end">padrao_a4</text><rect x="220" y="75" width="620" height="19" rx="3" fill="#c43c35"><title>padrao_a4: 4.000000 cm</title></rect><text class="nota" x="847" y="90">4.000</text>
+<text class="rotulo" x="208" y="120" text-anchor="end">arquivo_rompe</text><rect x="220" y="103" width="620" height="19" rx="3" fill="#c43c35"><title>arquivo_rompe: 4.000000 cm</title></rect><text class="nota" x="847" y="118">4.000</text>
+<text class="rotulo" x="208" y="148" text-anchor="end">v_negativo</text><rect x="220" y="131" width="542.5" height="19" rx="3" fill="#c43c35"><title>v_negativo: 3.500000 cm</title></rect><text class="nota" x="769.5" y="146">3.500</text>
+<text class="rotulo" x="208" y="176" text-anchor="end">aleatorio_n2</text><rect x="220" y="159" width="487.475" height="19" rx="3" fill="#c43c35"><title>aleatorio_n2: 3.145000 cm</title></rect><text class="nota" x="714.475" y="174">3.145</text>
+<text class="rotulo" x="208" y="204" text-anchor="end">v_variado</text><rect x="220" y="187" width="465" height="19" rx="3" fill="#378b72"><title>v_variado: 3.000000 cm</title></rect><text class="nota" x="692" y="202">3.000</text>
+<text class="rotulo" x="208" y="232" text-anchor="end">padrao_a3</text><rect x="220" y="215" width="465" height="19" rx="3" fill="#378b72"><title>padrao_a3: 3.000000 cm</title></rect><text class="nota" x="692" y="230">3.000</text>
+<text class="rotulo" x="208" y="260" text-anchor="end">aleatorio_n8</text><rect x="220" y="243" width="394.94" height="19" rx="3" fill="#378b72"><title>aleatorio_n8: 2.548000 cm</title></rect><text class="nota" x="621.94" y="258">2.548</text>
+<text class="rotulo" x="208" y="288" text-anchor="end">c_4x4</text><rect x="220" y="271" width="372" height="19" rx="3" fill="#378b72"><title>c_4x4: 2.400000 cm</title></rect><text class="nota" x="599" y="286">2.400</text>
+<text class="rotulo" x="208" y="316" text-anchor="end">aleatorio_n20</text><rect x="220" y="299" width="364.56" height="19" rx="3" fill="#378b72"><title>aleatorio_n20: 2.352000 cm</title></rect><text class="nota" x="591.56" y="314">2.352</text>
+<text class="rotulo" x="208" y="344" text-anchor="end">aleatorio_n15</text><rect x="220" y="327" width="362.7" height="19" rx="3" fill="#378b72"><title>aleatorio_n15: 2.340000 cm</title></rect><text class="nota" x="589.7" y="342">2.340</text>
+<text class="rotulo" x="208" y="372" text-anchor="end">aleatorio_n10</text><rect x="220" y="355" width="326.43" height="19" rx="3" fill="#378b72"><title>aleatorio_n10: 2.106000 cm</title></rect><text class="nota" x="553.43" y="370">2.106</text>
+<text class="rotulo" x="208" y="400" text-anchor="end">aleatorio_n4</text><rect x="220" y="383" width="206.15" height="19" rx="3" fill="#378b72"><title>aleatorio_n4: 1.330000 cm</title></rect><text class="nota" x="433.15" y="398">1.330</text>
+<text class="rotulo" x="208" y="428" text-anchor="end">aleatorio_n5</text><rect x="220" y="411" width="162.75" height="19" rx="3" fill="#378b72"><title>aleatorio_n5: 1.050000 cm</title></rect><text class="nota" x="389.75" y="426">1.050</text>
+<text class="rotulo" x="208" y="456" text-anchor="end">aleatorio_n6</text><rect x="220" y="439" width="158.1" height="19" rx="3" fill="#378b72"><title>aleatorio_n6: 1.020000 cm</title></rect><text class="nota" x="385.1" y="454">1.020</text>
+<text class="rotulo" x="208" y="484" text-anchor="end">hilbert6</text><rect x="220" y="467" width="155" height="19" rx="3" fill="#378b72"><title>hilbert6: 1.000000 cm</title></rect><text class="nota" x="382" y="482">1.000</text>
+<text class="rotulo" x="208" y="512" text-anchor="end">quase_singular</text><rect x="220" y="495" width="155" height="19" rx="3" fill="#378b72"><title>quase_singular: 1.000000 cm</title></rect><text class="nota" x="382" y="510">1.000</text>
+<text class="rotulo" x="208" y="540" text-anchor="end">padrao</text><rect x="220" y="523" width="155" height="19" rx="3" fill="#378b72"><title>padrao: 1.000000 cm</title></rect><text class="nota" x="382" y="538">1.000</text>
+<text class="rotulo" x="208" y="568" text-anchor="end">pivo_zero</text><rect x="220" y="551" width="155" height="19" rx="3" fill="#378b72"><title>pivo_zero: 1.000000 cm</title></rect><text class="nota" x="382" y="566">1.000</text>
+<text class="rotulo" x="208" y="596" text-anchor="end">aleatorio_n3</text><rect x="220" y="579" width="123.69" height="19" rx="3" fill="#378b72"><title>aleatorio_n3: 0.798000 cm</title></rect><text class="nota" x="350.69" y="594">0.798</text>
+<text class="rotulo" x="208" y="624" text-anchor="end">n1</text><rect x="220" y="607" width="77.5" height="19" rx="3" fill="#378b72"><title>n1: 0.500000 cm</title></rect><text class="nota" x="304.5" y="622">0.500</text>
+</svg>

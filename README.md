@@ -15,6 +15,12 @@ make test_exemplos REPETICOES=100 # escolhe a quantidade de repetições
 make zip                          # gera trabalho2_tema3.zip para entrega
 ```
 
+No menu interativo, a opção **8** executa os casos de teste e grava `resultados.csv`. Em seguida,
+a opção **9** lê esse CSV e gera três gráficos SVG na pasta `imagem/`: operações por dimensão,
+custo versus erro numérico e amplitude máxima por caso. Executar a opção 9 novamente substitui
+os três arquivos SVG anteriores. Os gráficos são produzidos diretamente em C++17, sem dependência
+de Python ou de bibliotecas externas de plotagem.
+
 O comando `make test_exemplos` inicializa o banco e os exemplos se necessário, executa cada sistema
 cadastrado pelos quatro métodos e acrescenta os tempos à tabela `execucoes`. Cada chamada adiciona
 novas observações. Para consultar as medianas por sistema, método e status, execute

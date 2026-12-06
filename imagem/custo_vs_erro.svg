@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="650" viewBox="0 0 1000 650">
+<rect width="100%" height="100%" fill="white"/>
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#263238}.grade{stroke:#dce3e8;stroke-width:1}.eixo{stroke:#52616b;stroke-width:1.5}.titulo{font-size:23px;font-weight:bold}.rotulo{font-size:14px}.nota{font-size:12px;fill:#59666d}</style>
+<text class="titulo" x="500" y="38" text-anchor="middle">Custo computacional versus erro numerico</text>
+<text class="rotulo" x="500" y="626" text-anchor="middle">Operacoes aritmeticas (escala logaritmica)</text>
+<text class="rotulo" transform="translate(28 325) rotate(-90)" text-anchor="middle">Erro maximo contra a referencia</text>
+<line class="grade" x1="110" y1="85" x2="110" y2="545"/><text class="rotulo" x="110" y="569" text-anchor="middle">10^0</text>
+<line class="grade" x1="250" y1="85" x2="250" y2="545"/><text class="rotulo" x="250" y="569" text-anchor="middle">10^1</text>
+<line class="grade" x1="390" y1="85" x2="390" y2="545"/><text class="rotulo" x="390" y="569" text-anchor="middle">10^2</text>
+<line class="grade" x1="530" y1="85" x2="530" y2="545"/><text class="rotulo" x="530" y="569" text-anchor="middle">10^3</text>
+<line class="grade" x1="670" y1="85" x2="670" y2="545"/><text class="rotulo" x="670" y="569" text-anchor="middle">10^4</text>
+<line class="grade" x1="810" y1="85" x2="810" y2="545"/><text class="rotulo" x="810" y="569" text-anchor="middle">10^5</text>
+<line class="grade" x1="950" y1="85" x2="950" y2="545"/><text class="rotulo" x="950" y="569" text-anchor="middle">10^6</text>
+<line class="grade" x1="110" y1="545" x2="950" y2="545"/><text class="rotulo" x="98" y="550" text-anchor="end">10^-20</text>
+<line class="grade" x1="110" y1="461.364" x2="950" y2="461.364"/><text class="rotulo" x="98" y="466.364" text-anchor="end">10^-18</text>
+<line class="grade" x1="110" y1="377.727" x2="950" y2="377.727"/><text class="rotulo" x="98" y="382.727" text-anchor="end">10^-16</text>
+<line class="grade" x1="110" y1="294.091" x2="950" y2="294.091"/><text class="rotulo" x="98" y="299.091" text-anchor="end">10^-14</text>
+<line class="grade" x1="110" y1="210.455" x2="950" y2="210.455"/><text class="rotulo" x="98" y="215.455" text-anchor="end">10^-12</text>
+<line class="grade" x1="110" y1="126.818" x2="950" y2="126.818"/><text class="rotulo" x="98" y="131.818" text-anchor="end">10^-10</text>
+<line class="eixo" x1="110" y1="545" x2="950" y2="545"/><line class="eixo" x1="110" y1="85" x2="110" y2="545"/>
+<circle cx="647.395" cy="350.651" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="667.105" cy="350.651" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="745.171" cy="330.699" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="766.615" cy="334.01" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="289.026" cy="368.464" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="289.026" cy="363.24" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="814.786" cy="334.01" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="837.065" cy="334.01" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="368.314" cy="363.24" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="374.893" cy="363.24" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="431.533" cy="363.24" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="442.721" cy="363.24" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="482.786" cy="350.651" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="496.88" cy="350.651" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="525.522" cy="338.063" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="541.54" cy="338.063" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="593.891" cy="325.474" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="612.248" cy="325.474" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="289.026" cy="545" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="289.026" cy="545" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="431.533" cy="350.651" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="442.721" cy="350.651" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="525.522" cy="118.172" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="541.54" cy="119.688" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="194.288" cy="545" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="194.288" cy="545" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="368.314" cy="545" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="374.893" cy="545" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="368.314" cy="545" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="374.893" cy="545" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="368.314" cy="545" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="374.893" cy="545" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="368.314" cy="545" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="374.893" cy="545" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="289.026" cy="139.407" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="289.026" cy="139.407" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="368.314" cy="375.828" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="374.893" cy="375.828" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="368.314" cy="363.24" r="5" fill="#167d9a" opacity="0.8"/>
+<circle cx="374.893" cy="363.24" r="5" fill="#e07a26" opacity="0.8"/>
+<circle cx="620" cy="62" r="5" fill="#167d9a"/><text class="rotulo" x="632" y="67">Cramer + Gauss</text><circle cx="785" cy="62" r="5" fill="#e07a26"/><text class="rotulo" x="797" y="67">Cramer + Gauss-Jordan</text><text class="nota" x="110" y="602">Erros iguais a zero sao posicionados no limite inferior (10^-20); sistemas singulares nao entram no grafico.</text>
+</svg>

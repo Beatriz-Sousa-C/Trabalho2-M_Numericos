@@ -1,7 +1,12 @@
-// Graficos.h - P6: graficos gerados a partir de resultados.csv.
 #ifndef GRAFICOS_H
 #define GRAFICOS_H
 
-// TODO (P6): declarar aqui as funcoes de grafico (ler SOMENTE resultados.csv).
+#include <string>
 
-#endif
+// Le resultados.csv e grava tres graficos SVG na pasta indicada.
+// Os arquivos existentes com os mesmos nomes sao substituidos.
+bool gerarGraficosSvg(const std::string& caminhoCsv,
+                      const std::string& pastaSaida,
+                      std::string& erro);
+
+#endif // GRAFICOS_H

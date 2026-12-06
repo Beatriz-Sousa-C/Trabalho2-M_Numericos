@@ -1,6 +1,7 @@
 // Interface.cpp - Leitura, validacao, impressao e menu. (P1)
 #include "Interface.h"
 #include "InterfaceMetodo.h"
+#include "Graficos.h"
 #include "teste.h"
 
 #include <cmath>
@@ -311,6 +312,7 @@ static void mostrarMenu(bool temSistema) {
     cout << " 6) Resolver com Cramer + Gauss-Jordan\n";
     cout << " 7) Resolver com os dois metodos e comparar\n";
     cout << " 8) Rodar todos os casos de teste e gravar resultados.csv\n";
+    cout << " 9) Gerar os tres graficos SVG a partir de resultados.csv\n";
     cout << " 0) Sair\n";
 }
 
@@ -338,6 +340,15 @@ void executarMenu() {
             else cout << "Erro: " << erro << "\n";
         } else if (op == 8) {
             executarLote("resultados.csv");
+        } else if (op == 9) {
+            if (gerarGraficosSvg("resultados.csv", "imagem", erro)) {
+                cout << "Graficos SVG gerados/substituidos na pasta imagem/.\n"
+                     << "  - imagem/operacoes_por_dimensao.svg\n"
+                     << "  - imagem/custo_vs_erro.svg\n"
+                     << "  - imagem/amplitude_maxima.svg\n";
+            } else {
+                cout << "Erro ao gerar os graficos: " << erro << "\n";
+            }
         } else if (op >= 4 && op <= 7) {
             if (!tem) { cout << "Carregue um sistema primeiro (opcoes 1, 2 ou 3).\n"; continue; }
             if (op == 4) imprimirSistema(s);
